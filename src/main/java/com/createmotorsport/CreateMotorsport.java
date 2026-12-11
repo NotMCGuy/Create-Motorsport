@@ -448,7 +448,7 @@ public class CreateMotorsport {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         DATA_COMPONENTS.register(modEventBus);
-        SOUND_EVENTS.register(modEventBus);
+        //SOUND_EVENTS.register(modEventBus);
         BLOCK_ENTITY_TYPES.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
         MENUS.register(modEventBus);
