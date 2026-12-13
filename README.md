@@ -6,7 +6,7 @@ A NeoForge 1.21.1 add-on for Create, focused on bringing motorsport-themed parts
 ## Development
 
 - Minecraft: `1.21.1`
-- NeoForge: `21.1.233`
+- NeoForge: `21.1.238`
 - Create: `6.0.10`
 - Java: `21`
 

@@ -373,6 +373,17 @@ public class CreateMotorsport {
     public static final DeferredHolder<SoundEvent, SoundEvent> ENGINE_LOW = registerSound("engine_low");
     public static final DeferredHolder<SoundEvent, SoundEvent> ENGINE_MID = registerSound("engine_mid");
     public static final DeferredHolder<SoundEvent, SoundEvent> ENGINE_FAST = registerSound("engine_fast");
+    
+    public static final DeferredBlock<com.createmotorsport.block.TireCutterBlock> TIRE_CUTTER = BLOCKS.register(
+            "tire_cutter", () -> new com.createmotorsport.block.TireCutterBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).strength(3.5F, 6.0F).noOcclusion().requiresCorrectToolForDrops()));
+    public static final DeferredItem<BlockItem> TIRE_CUTTER_ITEM =
+            ITEMS.registerSimpleBlockItem("tire_cutter", TIRE_CUTTER);
+    
+    public static final DeferredHolder<MenuType<?>, MenuType<com.createmotorsport.menu.TireCutterMenu>> TIRE_CUTTER_MENU =
+            MENUS.register("tire_cutter", () -> new MenuType<>(
+                    com.createmotorsport.menu.TireCutterMenu::new,
+                    net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MOTORSPORT_TAB =
             CREATIVE_MODE_TABS.register("motorsport", () -> CreativeModeTab.builder()
@@ -408,6 +419,7 @@ public class CreateMotorsport {
                         output.accept(CarbonFibre.CARBON_FIBRE.get());
                         output.accept(Piston.PISTON.get());
                         output.accept(Wishbone.WISHBONE.get());
+                        output.accept(TIRE_CUTTER_ITEM.get());
                         acceptTires(parameters, output);
                     })
                     .build());
@@ -442,9 +454,12 @@ public class CreateMotorsport {
         modEventBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) ->
                 event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
                         FUEL_TANK_ENTITY.get(), (tank, side) -> tank.tank));
-        CarbonFibre.init();
+        modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e) ->
+            e.register(CreateMotorsport.TIRE_CUTTER_MENU.get(),
+                    com.createmotorsport.client.screen.TireCutterScreen::new));
         Piston.init();
         Wishbone.init();
+        CarbonFibre.init();
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         DATA_COMPONENTS.register(modEventBus);
